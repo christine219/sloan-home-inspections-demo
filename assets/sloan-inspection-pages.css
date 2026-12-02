@@ -1,0 +1,17 @@
+.sloan-refresh .inspection-detail-intro{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center}
+.sloan-refresh .inspection-detail-intro.no-photo{grid-template-columns:1fr}
+.sloan-refresh .inspection-detail-intro h1{max-width:none;margin:0 0 12px}
+.sloan-refresh .inspection-detail-intro p{max-width:62ch;margin:0 0 14px}
+.sloan-refresh .inspection-detail-intro img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.sloan-refresh .inspection-detail-intro .actions{margin-top:16px}
+.sloan-refresh .inspection-detail-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sloan-refresh .inspection-detail-features article{padding:18px;border:1px solid #d2ddea;border-radius:9px;background:#f8fafc}
+.sloan-refresh .inspection-detail-features h3{margin:0 0 7px}
+.sloan-refresh .inspection-detail-features p{margin:0}
+.sloan-refresh .inspection-detail-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:16px 0 0;padding:0}
+.sloan-refresh .inspection-detail-chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #a7bbd4;border-radius:7px;background:#f2f6fb;color:#17345e;text-decoration:none;font-weight:700}
+.sloan-refresh .inspection-detail-chips a:hover,.sloan-refresh .inspection-detail-chips a:focus-visible{background:#e0ebf9;text-decoration:underline}
+.sloan-refresh .inspection-page-card-link{display:inline-block;margin-top:10px;font-weight:700}
+.sloan-refresh .inspection-service-no-photo{display:flex;flex-direction:column;justify-content:center}
+.sloan-refresh .inspection-cert-title{padding-bottom:0}
+@media(max-width:760px){.sloan-refresh .inspection-detail-intro,.sloan-refresh .inspection-detail-features{grid-template-columns:1fr}}
