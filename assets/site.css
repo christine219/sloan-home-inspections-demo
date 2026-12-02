@@ -182,3 +182,6 @@
   .phase-list li { grid-template-columns: minmax(105px,.8fr) 1.4fr; gap: 10px }
   .relocation-feature { padding: 16px 18px }
 }
+
+.site-nav .nav-label .inspection-menu-heading{display:inline-flex;align-items:center;gap:.3rem;width:auto;height:auto;padding:.55rem .45rem;font-family:inherit;font-size:1em;font-weight:inherit;white-space:nowrap;color:inherit;background:transparent;border:0;transform:none}
+.site-nav .nav-label .inspection-menu-heading[aria-expanded=true] span{transform:rotate(180deg)}

@@ -21,10 +21,30 @@ const checks=all('[data-checklist-key]');if(checks.length){const key='sloan-movi
 const region=$('#resource-region');if(region){const value=new URLSearchParams(location.search).get('state');if(['SC','NC'].includes(value)){region.value=value;region.dispatchEvent(new Event('change'))}}
 })();
 
-/* Shared site navigation: sewer scopes are an optional service. */
+/* Inspection Services opens its submenu instead of navigating. */
 (() => {
   const serviceMenu = document.getElementById('submenu-0');
   if (!serviceMenu) return;
+  const control = document.querySelector('button[aria-controls="submenu-0"]');
+  const label = control?.parentElement.querySelector('a[href="services.html"]');
+  if (control && label) {
+    control.classList.add('inspection-menu-heading');
+    control.removeAttribute('aria-label');
+    control.prepend(document.createTextNode(label.textContent.trim() + ' '));
+    label.remove();
+  }
+  document.querySelectorAll('.page-location a[href="services.html"]').forEach(crumb => {
+    const name = document.createElement('span');
+    name.textContent = crumb.textContent;
+    crumb.replaceWith(name);
+  });
+  for (const link of serviceMenu.querySelectorAll('a[href="government-backed-loans.html"]')) {
+    const program = link.textContent.trim().split(' ')[0];
+    if (['VA','FHA','USDA'].includes(program)) {
+      link.href = program.toLowerCase() + '-inspection-support.html';
+      if (location.pathname.replace(/\.html$/, '') === new URL(link.href).pathname.replace(/\.html$/, '')) link.setAttribute('aria-current','page');
+    }
+  }
   serviceMenu.querySelector('a[href="sewer-scopes.html"]')?.closest('li')?.remove();
   const additional = serviceMenu.querySelector('a[href="additional-inspections.html"]');
   if (additional) additional.textContent = 'Additional Services';
