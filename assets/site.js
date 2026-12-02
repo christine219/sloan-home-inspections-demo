@@ -52,10 +52,16 @@ const region=$('#resource-region');if(region){const value=new URLSearchParams(lo
 
 /* Connect the cutaway to the digital inspection report. */
 (() => {
+  for (const link of document.querySelectorAll('.inspection-detail-intro .actions a')) {
+    if (link.textContent.trim().toLowerCase() !== 'schedule now') continue;
+    const actions = link.parentElement;
+    link.remove();
+    if (!actions.childElementCount) actions.remove();
+  }
   const explorer = document.querySelector('.house-explorer');
   if (!explorer) return;
   const hint = explorer.querySelector('.house-hint');
-  if (hint) hint.textContent = 'Explore the same areas you’ll find in your inspection report. Hover over or tap a numbered spot to see what we look at.';
+  if (hint) hint.textContent = 'Explore the same rooms and systems you’ll find in your inspection report.';
   const detail = explorer.querySelector('.house-detail');
   if (detail) {
     const label = document.createElement('div');
