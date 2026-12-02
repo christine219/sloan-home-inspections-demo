@@ -1,0 +1,24 @@
+/* App-style actions shared by every demo page. */
+@media screen {
+  html:has(.sloan-bottom-actions){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body.sloan-refresh:has(>.sloan-bottom-actions){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body>.sloan-bottom-actions{
+    position:fixed;inset:auto 0 0;z-index:90;box-sizing:border-box;
+    display:grid;grid-template-columns:repeat(2,minmax(0,196px));justify-content:center;gap:10px;
+    max-width:none;margin:0;padding:9px max(12px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+    border-top:1px solid #cdd9e8;background:#f7f9fc;box-shadow:0 -4px 18px #17345e22;
+  }
+  body>.sloan-bottom-actions .sloan-bottom-action{
+    box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:48px;min-width:0;padding:8px clamp(7px,2vw,15px);
+    border:2px solid #17345e;border-radius:8px;text-align:center;text-decoration:none;
+    font:700 clamp(13px,3.9vw,16px)/1.2 Arial,Helvetica,sans-serif;
+  }
+  body>.sloan-bottom-actions .sloan-bottom-action svg{flex:none}
+  body>.sloan-bottom-actions .sloan-bottom-schedule{color:#fff;background:#17345e}
+  body>.sloan-bottom-actions .sloan-bottom-call{color:#17345e;background:#fff}
+  body>.sloan-bottom-actions .sloan-bottom-schedule:hover{background:#244b7d}
+  body>.sloan-bottom-actions .sloan-bottom-call:hover{background:#e9eff6}
+  body>.sloan-bottom-actions .sloan-bottom-action:focus-visible{outline:3px solid #3c76bc;outline-offset:2px}
+}
+@media print{body>.sloan-bottom-actions{display:none}}
