@@ -20,3 +20,12 @@ if(cf){function render(){const stage=$('#build-stage').value,date=$('#build-date
 const checks=all('[data-checklist-key]');if(checks.length){const key='sloan-moving-checklist-v1';let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch{}checks.forEach((c,i)=>c.checked=saved.includes(i));function update(){const done=checks.flatMap((c,i)=>c.checked?[i]:[]);$('#move-progress').value=done.length;$('#move-progress-label').textContent=done.length+' of '+checks.length+' completed';try{localStorage.setItem(key,JSON.stringify(done))}catch{$('#move-progress-label').textContent+=' · progress lasts while this page is open'}}checks.forEach(c=>c.addEventListener('change',update));$('#reset-checklist').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);update()});$('#print-checklist').addEventListener('click',()=>window.print());update()}
 const region=$('#resource-region');if(region){const value=new URLSearchParams(location.search).get('state');if(['SC','NC'].includes(value)){region.value=value;region.dispatchEvent(new Event('change'))}}
 })();
+
+/* Shared site navigation: sewer scopes are an optional service. */
+(() => {
+  const serviceMenu = document.getElementById('submenu-0');
+  if (!serviceMenu) return;
+  serviceMenu.querySelector('a[href="sewer-scopes.html"]')?.closest('li')?.remove();
+  const additional = serviceMenu.querySelector('a[href="additional-inspections.html"]');
+  if (additional) additional.textContent = 'Additional Services';
+})();

@@ -15,3 +15,22 @@
 .sloan-refresh .inspection-service-no-photo{display:flex;flex-direction:column;justify-content:center}
 .sloan-refresh .inspection-cert-title{padding-bottom:0}
 @media(max-width:760px){.sloan-refresh .inspection-detail-intro,.sloan-refresh .inspection-detail-features{grid-template-columns:1fr}}
+
+
+.sloan-addons-list{display:grid;gap:10px;max-width:840px;margin-block:24px}
+.sloan-addons-list details{background:#f4f7fa;border:1px solid #cfd8e3;border-radius:8px}
+.sloan-addons-list summary{cursor:pointer;padding:15px 18px;font-weight:700;color:#17345e}
+.sloan-addons-list details>div,.sloan-addons-list #page-section-5>p,.sloan-addons-list #page-section-5>a{padding-inline:18px}
+.sloan-addons-list details>div,.sloan-addons-list #page-section-5>a{padding-bottom:14px}
+.sloan-addons-list #page-section-5>a{display:inline-block}
+
+body.sloan-refresh main .inspection-detail-ancillary{background:#e8ecf2;border-top:1px solid #d7dfe4;width:100%;max-width:1280px}
+body.sloan-refresh .inspection-detail-ancillary>p,body.sloan-refresh .inspection-detail-ancillary .addon-copy p{max-width:none;width:100%}
+body.sloan-refresh .inspection-detail-ancillary .sloan-addons-list{width:100%;max-width:none}
+body.sloan-refresh .inspection-detail-ancillary .addon-details{width:100%}
+body.sloan-refresh .inspection-detail-ancillary .addon-details .addon-expanded{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);align-items:start;gap:clamp(12px,2.3vw,26px);width:100%;max-width:none}
+body.sloan-refresh .inspection-detail-ancillary .addon-details .addon-copy{padding:0;min-width:0}
+body.sloan-refresh .inspection-detail-ancillary .addon-visual{margin:0;overflow:hidden;border-radius:6px}
+body.sloan-refresh .inspection-detail-ancillary .addon-visual img,body.sloan-refresh .inspection-detail-ancillary .addon-visual svg{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:650px){body.sloan-refresh .inspection-detail-ancillary .addon-details .addon-expanded{grid-template-columns:1fr}body.sloan-refresh .inspection-detail-ancillary .addon-visual{max-width:320px}}
+
