@@ -49,3 +49,18 @@ const region=$('#resource-region');if(region){const value=new URLSearchParams(lo
   const additional = serviceMenu.querySelector('a[href="additional-inspections.html"]');
   if (additional) additional.textContent = 'Additional Services';
 })();
+
+/* Connect the cutaway to the digital inspection report. */
+(() => {
+  const explorer = document.querySelector('.house-explorer');
+  if (!explorer) return;
+  const hint = explorer.querySelector('.house-hint');
+  if (hint) hint.textContent = 'Explore the same areas you’ll find in your inspection report. Hover over or tap a numbered spot to see what we look at.';
+  const detail = explorer.querySelector('.house-detail');
+  if (detail) {
+    const label = document.createElement('div');
+    label.className = 'eyebrow';
+    label.textContent = 'In your inspection report';
+    detail.prepend(label);
+  }
+})();
