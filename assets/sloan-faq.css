@@ -1,0 +1,33 @@
+/* Shared presentation for existing on-page FAQ accordions only. */
+body.sloan-refresh #main-content .sloan-faq > .faq {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body.sloan-refresh #main-content :is(.sloan-faq > details, .sloan-faq > .faq > details) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid #d5dee8;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.sloan-refresh #main-content :is(.sloan-faq > details, .sloan-faq > .faq > details) > summary {
+  display: list-item;
+  min-height: 30px;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.sloan-refresh #main-content :is(.sloan-faq > details, .sloan-faq > .faq > details) > p {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 15px 0 0;
+  font-size: 16px;
+}

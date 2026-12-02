@@ -1,0 +1,34 @@
+/* Shared actions at the bottom of every Sloan page. */
+.site-footer .sloan-footer-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-top: .5rem;
+}
+body .site-footer .sloan-footer-actions a.sloan-footer-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 140px;
+  max-width: 100%;
+  padding: .625rem 1.25rem;
+  border: 2px solid #17345e;
+  border-radius: .55rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+body .site-footer .sloan-footer-actions a.sloan-footer-call { color: #17345e; background: #fff; }
+body .site-footer .sloan-footer-actions a.sloan-footer-schedule { color: #fff; background: #17345e; }
+body .site-footer .sloan-footer-actions a.sloan-footer-call:hover { background: #e9eff6; }
+body .site-footer .sloan-footer-actions a.sloan-footer-schedule:hover { background: #244b7d; }
+body .site-footer .sloan-footer-actions a.sloan-footer-action:focus-visible { outline: 3px solid #275997; outline-offset: 3px; }
+@media (max-width: 420px) {
+  body .site-footer .sloan-footer-actions a.sloan-footer-action { flex: 1 1 7.5rem; min-width: 0; padding-inline: .65rem; }
+}

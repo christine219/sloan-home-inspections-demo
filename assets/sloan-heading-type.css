@@ -1,0 +1,10 @@
+/* One heading family throughout the site, with size and color set by context. */
+body.sloan-refresh main :is(h1,h2,h3,h4,h5,h6) {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+body.sloan-refresh main :is(h1,h2):not(#home-headline) {
+  font-weight: 400 !important;
+}
+body.sloan-refresh main :is(h3,h4,h5,h6) {
+  font-weight: 600 !important;
+}

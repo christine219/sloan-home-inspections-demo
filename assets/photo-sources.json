@@ -75,6 +75,13 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Nonztp",
       "changes": "resized; WebP conversion"
+    },
+    {
+      "file": "oak-island-coast.mp4",
+      "poster": "oak-island-coast.webp",
+      "source": "https://www.pexels.com/video/beach-ocean-aerial-oak-island-4381001/",
+      "credit": "Thomas Farlow / Pexels",
+      "use": "Silent 13-second excerpt of continuous drone footage, Oak Island, North Carolina. Trimmed, color corrected, and resized for the homepage."
     }
   ]
 }

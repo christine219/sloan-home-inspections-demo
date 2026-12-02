@@ -1,0 +1,69 @@
+/* Horizontal, non-destructive crop of the original Sloan house and lettering. */
+body.sloan-refresh .site-nav .brand{min-width:0;flex-shrink:1;align-items:flex-end}
+body.sloan-refresh .site-nav .brand .sloan-original-house{display:block;flex:none;width:clamp(58px,7.5vw,103px);height:auto}
+body.sloan-refresh .site-nav .brand .sloan-original-lettering{display:grid;align-self:end;gap:clamp(4px,0.7vw,9px);width:clamp(110px,16vw,215px);min-width:0;flex:0 1 auto}
+body.sloan-refresh .site-nav .brand .sloan-original-lettering svg{display:block;width:100%;height:auto}
+
+/* Same source artwork in the footer, sized to its existing column. */
+body.sloan-refresh .site-footer .footer-logo-link{display:inline-flex;min-width:0;max-width:100%;align-items:flex-end;gap:10px}
+body.sloan-refresh .site-footer .footer-logo-link .sloan-original-house{display:block;flex:none;width:clamp(58px,7.1vw,94px);height:auto}
+body.sloan-refresh .site-footer .footer-logo-link .sloan-original-lettering{display:grid;align-self:end;gap:6px;width:clamp(110px,15.1vw,196px);min-width:0;flex:0 1 auto}
+body.sloan-refresh .site-footer .footer-logo-link .sloan-original-lettering svg{display:block;width:100%;height:auto}
+
+/* Render the existing artwork without its baked-in white matte. */
+body.sloan-refresh #affiliations :is(.association-marks img,.community-marks img) {
+  mix-blend-mode: normal;
+  background: transparent;
+  filter: url("#sloan-transparent-logo");
+}
+.sloan-logo-filter-defs {
+  position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;
+}
+
+body.sloan-refresh .site-footer .sloan-footer-address {
+  font-style:normal;
+  margin-block:12px 0;
+  overflow-wrap:anywhere;
+}
+body.sloan-refresh .site-footer .sloan-footer-address span {
+  font-size:14px;
+  font-weight:700;
+}
+
+/* White, transparent Sloan identity on the page chrome; content remains light. */
+body.sloan-refresh :is(.site-header,.site-footer) {
+  background:#17345e;
+  color:#fff;
+}
+body.sloan-refresh :is(.site-header,.site-footer) :is(.sloan-original-house,.sloan-original-wordmark,.sloan-original-tagline) {
+  fill:#fff;
+}
+body.sloan-refresh .site-footer :is(a,.sloan-footer-address,.footer-contact span,.footer-copyright p,.image-credit) {
+  color:#fff;
+}
+body.sloan-refresh .site-header :is(.site-links > a,.nav-label > a,.nav-label > button) {
+  color:#fff;
+}
+body.sloan-refresh .site-header .nav-label > a:is(:hover,:focus-visible),
+body.sloan-refresh .site-header .site-links > a:not(.nav-book):is(:hover,:focus-visible) {
+  color:#fff;
+}
+body.sloan-refresh .site-header .menu-toggle {
+  background:#234675;
+  color:#fff;
+  border-color:#87a8cd;
+}
+body.sloan-refresh .site-header .nav-book {
+  background:#cfe2fa;
+  color:#17345e;
+}
+body.sloan-refresh .site-header .nav-book:is(:hover,:focus-visible) {
+  background:#e0ecfa;
+  color:#17345e;
+}
+body.sloan-refresh .site-header .site-links .submenu {
+  background:#f4f7fb;
+}
+body.sloan-refresh .site-header .site-links .submenu a {
+  color:#17345e;
+}
