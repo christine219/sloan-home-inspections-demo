@@ -1,9 +1,9 @@
-/* Match the existing Professional Affiliations marks. */
+/* Display Professional Affiliations logos at half their previous dimensions. */
 .sloan-refresh #affiliations #affiliations-heading{text-align:center;font:650 clamp(18px,2vw,23px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:.045em;margin:0 0 16px}
 .sloan-refresh #affiliations :is(.association-marks,.community-marks){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 24px;list-style:none;padding-inline:0}
-.sloan-refresh #affiliations :is(.association-marks li,.community-marks figure){display:flex;justify-content:center;align-items:center;box-sizing:border-box;width:min(100%,280px);height:116px;min-height:0;max-width:none;padding:0;margin:0;background:transparent;border:0;box-shadow:none}
-.sloan-refresh #affiliations :is(.association-marks img,.community-marks img){display:block;width:100%;height:116px;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:multiply;background:transparent;border:0;box-shadow:none}
-@media(max-width:600px){.sloan-refresh #affiliations :is(.association-marks li,.community-marks figure){width:min(100%,260px);height:100px}.sloan-refresh #affiliations :is(.association-marks img,.community-marks img){height:100px}}
+.sloan-refresh #affiliations :is(.association-marks li,.community-marks figure){display:flex;justify-content:center;align-items:center;box-sizing:border-box;width:min(50%,140px);height:58px;min-height:0;max-width:none;padding:0;margin:0;background:transparent;border:0;box-shadow:none}
+.sloan-refresh #affiliations :is(.association-marks img,.community-marks img){display:block;width:100%;height:58px;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:multiply;background:transparent;border:0;box-shadow:none}
+@media(max-width:600px){.sloan-refresh #affiliations :is(.association-marks li,.community-marks figure){width:min(50%,130px);height:50px}.sloan-refresh #affiliations :is(.association-marks img,.community-marks img){height:50px}}
 .sloan-refresh .sloan-affiliation-base #affiliations {
   width:min(calc(100% - 32px),1180px);
   margin:24px auto 0;
@@ -11,6 +11,6 @@
 }
 @media(min-width:1050px){
   .sloan-refresh #affiliations .association-marks>li {
-    width:min(280px,calc((100% - 72px) / 4));
+    width:min(140px,calc((100% - 72px) / 8));
   }
 }
