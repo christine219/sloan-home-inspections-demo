@@ -67,3 +67,18 @@ body.sloan-refresh .site-header .site-links .submenu {
 body.sloan-refresh .site-header .site-links .submenu a {
   color:#17345e;
 }
+
+/* Compact sitewide contact footer. */
+
+html body.sloan-refresh>.site-footer{background:#17345e;color:#fff;display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2.8fr);align-items:center;column-gap:clamp(.65rem,2vw,1.6rem);row-gap:.6rem;padding:clamp(.9rem,2.5vw,1.45rem) clamp(1rem,5vw,4.3rem)}
+html body.sloan-refresh>.site-footer .footer-logo-link{gap:.45rem}
+html body.sloan-refresh>.site-footer .footer-logo-link .sloan-original-house{width:clamp(44px,5.4vw,70px)}
+html body.sloan-refresh>.site-footer .footer-logo-link .sloan-original-lettering{width:clamp(105px,13vw,162px);gap:4px}
+html body.sloan-refresh>.site-footer .footer-contact{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,.8fr) minmax(0,1.65fr) minmax(0,1.45fr);gap:clamp(.45rem,1.55vw,1.25rem);align-items:start;text-align:right;color:#fff;font-size:clamp(.8rem,1.35vw,1rem);line-height:1.32}
+html body.sloan-refresh>.site-footer .footer-contact :is(p,address){min-width:0;margin:0;overflow-wrap:anywhere}
+html body.sloan-refresh>.site-footer .footer-contact span{font-size:inherit;font-weight:750}
+html body.sloan-refresh>.site-footer .footer-contact a{color:#fff;text-underline-offset:.18em}
+html body.sloan-refresh>.site-footer .footer-copyright{border-top:1px solid #c4d0df;text-align:center}
+html body.sloan-refresh>.site-footer .footer-copyright p{margin:.38rem 0 0;color:#fff;font-size:.82rem}
+@media(max-width:800px){html body.sloan-refresh>.site-footer{grid-template-columns:minmax(0,1fr)}html body.sloan-refresh>.site-footer .footer-contact{justify-self:stretch;text-align:left;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){html body.sloan-refresh>.site-footer .footer-contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .75rem}html body.sloan-refresh>.site-footer .footer-contact address{grid-column:1/-1}}
