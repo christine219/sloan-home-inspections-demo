@@ -34,3 +34,7 @@ body.sloan-refresh .inspection-detail-ancillary .addon-visual{margin:0;overflow:
 body.sloan-refresh .inspection-detail-ancillary .addon-visual img,body.sloan-refresh .inspection-detail-ancillary .addon-visual svg{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 @media(max-width:650px){body.sloan-refresh .inspection-detail-ancillary .addon-details .addon-expanded{grid-template-columns:1fr}body.sloan-refresh .inspection-detail-ancillary .addon-visual{max-width:320px}}
 
+
+/* Keep the shared inspection-process heading prominent over its supporting line. */
+body.sloan-refresh .inspection-detail-intro .intro:has(>strong + br){font-size:16.5px}
+body.sloan-refresh .inspection-detail-intro .intro:has(>strong + br)>strong{font-size:18px}
