@@ -15,7 +15,7 @@ fetch('assets/coverage-counties.json').then(r=>r.ok?r.json():{}).then(r=>{counti
 const mapEl=document.getElementById('utility-map');
 function unavailable(){if(mapEl){mapEl.classList.add('map-unavailable');mapEl.textContent='The map is unavailable. Address research and official resource links still work below.'}}
 if(mapEl){try{if(typeof L==='undefined')unavailable();else{map=L.map('utility-map',{scrollWheelZoom:false}).setView([34.15,-78.8],8);const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);let failures=0;tiles.on('tileerror',()=>{if(++failures>5&&!mapEl.querySelector('.map-fallback-note')){const note=document.createElement('p');note.className='map-fallback-note';note.textContent='Map tiles are unavailable; use the matched address and official links.';note.style.cssText='position:absolute;top:20px;left:50px;right:15px;z-index:500;background:white;padding:12px;border:1px solid #ccc';mapEl.append(note)}})}}catch{unavailable()}}
-const utilityTypes=[['Electricity','Confirm the meter and service address with the current bill and official utility records.'],['Water and Sewer','A private well or septic system may apply.'],['Gas','Confirm availability and an active connection for this exact home.'],['Internet','Check the full address and unit on the FCC map, then confirm installation with the provider.'],['Trash and Recycling','Confirm with the local government, HOA, or property manager.']];
+const utilityTypes=[['Electricity','Confirm the meter and service address with the current bill and official utility records.'],['Water and Sewer','A private well or septic system may apply.'],['Gas','Confirm availability and an active connection for this exact home.'],['Internet','1. Enter the exact address and unit in the FCC’s Fixed Broadband map. Results are provider-reported, not verified installation. 2. Confirm the address, available plan, and installation timing with the provider. If a new build or unit isn’t listed, contact the provider; a missing map result doesn’t mean no service.'],['Trash and Recycling','Confirm with the local government, HOA, or property manager.']];
 const categoryInput=document.getElementById('resource-category'),directoryPanel=document.getElementById('resource-directory');
 function filterDirectory(state='',keyword=''){
  const region=document.getElementById('resource-region'),search=document.getElementById('resource-search');
@@ -93,7 +93,7 @@ const waterSewerMarkup=(state,county,city,fallback,{providers=waterProviderList(
   (providers.length?providerCards(providers):'<p>No local provider is listed in this directory. Ask your local government using the full address.</p>')+
   '<div class="water-system-guidance"><strong>Other resources · public water, wells and septic</strong><div class="water-provider-links">'+[...guides,[fallback,'Local government contacts']].map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join('')+'</div></div></div>';
 };
-const broadbandLinks=state=>[[fccHelp,'FCC instructions for checking broadband by address'],[broadbandMap,'Open the FCC National Broadband Map'],...(state==='NC'?[['https://www.ncbroadband.gov/data-resources','NC Broadband Infrastructure Office resources']]:[])];
+const broadbandLinks=state=>[[broadbandMap,'Check an exact address on the FCC Broadband Map'],[fccHelp,'How to read FCC broadband results'],...(state==='NC'?[['https://www.ncbroadband.gov/data-resources','NC Broadband Infrastructure Office resources']]:[])];
 const ncGasGuide=['https://www.ncuc.gov/Industries/naturalgas/naturalgas.html','NC utility commission natural gas guidance'];
 const horryWaterLayer='https://www.horrycounty.org/gispublic/rest/services/PlanningAndZoning/PZ_Layers/MapServer/6/query';
 async function checkHorryWaterArea(m,stamp,fallback,city){
@@ -199,7 +199,7 @@ function utilityStack(state,county,city,fallback,{includeServiceNotes=false}={})
  };
  return '<div class="verification-grid">'+utilityTypes.map(([name,note])=>{
   if(name==='Water and Sewer')return '<article class="water-sewer-card"><h4>Water and Sewer</h4>'+(includeServiceNotes?'<p>'+esc(note)+'</p>':'')+waterSewerMarkup(state,county,city,fallback)+'</article>';
-  return otherUtility(name,...resources[name],includeServiceNotes?note:'');
+  return otherUtility(name,...resources[name],includeServiceNotes||name==='Internet'?note:'');
  }).join('')+'</div>';
 }
 const scPowerProviders={
