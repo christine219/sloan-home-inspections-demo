@@ -467,7 +467,14 @@ const countySchoolDirectory={
   ]
  }
 };
+const localSchoolDirectories={"SC":[["https://ed.sc.gov/districts-schools/schools/school-directory/","Find South Carolina private schools (partial state directory)"],["https://www.homeschoolingsc.org/support-groups-directory/sc-support-groups/","Find South Carolina homeschool groups by area"]],"NC":[["https://www.doa.nc.gov/divisions/non-public-education/private-schools","Find North Carolina private schools by county"],["https://nche.com/community/regions/","Find North Carolina homeschool groups by region"]]};
 function schoolResources(state,county,fallbackLabel){
+ const links=[...(localSchoolDirectories[state]||[])];
+ if(state==='NC'&&['New Hanover','Brunswick','Pender'].includes(county))links.push(['https://nche.com/community/regions/nine/','Browse homeschool groups in coastal North Carolina']);
+ const sources='<details class="relocation-school-options"><summary>Find private schools and homeschool groups</summary><ul>'+links.map(([url,label])=>'<li>'+external(url,label)+'</li>').join('')+'</ul></details>';
+ return publicSchoolResources(state,county,fallbackLabel)+sources;
+}
+function publicSchoolResources(state,county,fallbackLabel){
  if(state==='SC'&&county==='Horry')return external(horryZoneMap,'Horry School Search')+'<br>'+external(horrySchoolURL,'Horry County Schools · attendance resources')+'<p class="note">The interactive map may require a WebGL2-compatible browser.</p>';
  if(state==='NC'&&county==='New Hanover')return external(newHanoverMap,'New Hanover School Attendance Zone Map')+'<br>'+external(newHanoverLocator,'New Hanover County Schools · district locator and enrollment guidance');
  if(state==='NC'&&county==='Brunswick')return external(brunswickLocator,'Brunswick School Search by Address and Grade');
