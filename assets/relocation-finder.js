@@ -15,7 +15,7 @@ fetch('assets/coverage-counties.json').then(r=>r.ok?r.json():{}).then(r=>{counti
 const mapEl=document.getElementById('utility-map');
 function unavailable(){if(mapEl){mapEl.classList.add('map-unavailable');mapEl.textContent='The map is unavailable. Address research and official resource links still work below.'}}
 if(mapEl){try{if(typeof L==='undefined')unavailable();else{map=L.map('utility-map',{scrollWheelZoom:false}).setView([34.15,-78.8],8);const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);let failures=0;tiles.on('tileerror',()=>{if(++failures>5&&!mapEl.querySelector('.map-fallback-note')){const note=document.createElement('p');note.className='map-fallback-note';note.textContent='Map tiles are unavailable; use the matched address and official links.';note.style.cssText='position:absolute;top:20px;left:50px;right:15px;z-index:500;background:white;padding:12px;border:1px solid #ccc';mapEl.append(note)}})}}catch{unavailable()}}
-const utilityTypes=[['Electricity','Confirm the meter and service address with the current bill and official utility records.'],['Water and Sewer','A private well or septic system may apply.'],['Gas','Confirm availability and an active connection for this exact home.'],['Internet','1. Enter the exact address and unit in the FCC’s Fixed Broadband map. Results are provider-reported, not verified installation. 2. Confirm the address, available plan, and installation timing with the provider. If a new build or unit isn’t listed, contact the provider; a missing map result doesn’t mean no service.'],['Trash and Recycling','Confirm with the local government, HOA, or property manager.']];
+const utilityTypes=[['Electricity','Confirm the meter and service address with the current bill and official utility records.'],['Water and Sewer','A private well or septic system may apply.'],['Gas','Confirm availability and an active connection for this exact home.'],['Internet','Check the providers below, or use the FCC map to find additional options. Enter the exact street address and unit with the provider to confirm the plan and installation timing. For a new build, ask the provider directly if the address is not listed.'],['Trash and Recycling','Confirm with the local government, HOA, or property manager.']];
 const categoryInput=document.getElementById('resource-category'),directoryPanel=document.getElementById('resource-directory');
 function filterDirectory(state='',keyword=''){
  const region=document.getElementById('resource-region'),search=document.getElementById('resource-search');
@@ -94,6 +94,38 @@ const waterSewerMarkup=(state,county,city,fallback,{providers=waterProviderList(
   '<div class="water-system-guidance"><strong>Other resources · public water, wells and septic</strong><div class="water-provider-links">'+[...guides,[fallback,'Local government contacts']].map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join('')+'</div></div></div>';
 };
 const broadbandLinks=state=>[[broadbandMap,'Check an exact address on the FCC Broadband Map'],[fccHelp,'How to read FCC broadband results'],...(state==='NC'?[['https://www.ncbroadband.gov/data-resources','NC Broadband Infrastructure Office resources']]:[])];
+
+const htcInternet=['HTC (Horry Telephone Cooperative)','https://myaccount.htcinc.net/controller/newservice/locate','Check your address with HTC'];
+const ftcInternet=['FTC (Farmers Telephone Cooperative)','https://www.ftc.net/','Check your address with FTC'];
+const focusInternet=['FOCUS Broadband','https://www.focusbroadband.com/internet-plans','Check service with FOCUS Broadband'];
+const spectrumInternet=location=>['Spectrum','https://www.spectrum.com/locations/internet-wifi-service/'+location,'Check your address with Spectrum'];
+const nearbyInternetProviders={
+ SC:{
+  Horry:[htcInternet,spectrumInternet('conway-sc-i4020')],
+  Georgetown:[htcInternet,spectrumInternet('georgetown-sc-i4028')],
+  Marion:[htcInternet,spectrumInternet('marion-sc-i4049')],
+  Florence:[spectrumInternet('florence-sc-i408'),ftcInternet],
+  Dillon:[spectrumInternet('dillon-sc-i4042')],
+  Clarendon:[ftcInternet], Lee:[ftcInternet], Sumter:[ftcInternet], Williamsburg:[ftcInternet]
+ },
+ NC:{
+  Brunswick:[focusInternet,spectrumInternet('leland-nc-i3336')],
+  'New Hanover':[spectrumInternet('wilmington-nc-i337'),['AT&T','https://www.att.com/local/internet/north-carolina/wilmington','Check your address with AT&T']],
+  Columbus:[focusInternet,spectrumInternet('whiteville-nc-i33135')],
+  Pender:[focusInternet], Bladen:[focusInternet], Robeson:[focusInternet]
+ }
+};
+function internetProvidersNear(state,county,city){
+ const byCounty=nearbyInternetProviders[state]||{};
+ if(!Object.hasOwn(byCounty,county))return [];
+ const cityKey=String(city||'').trim().toLowerCase();
+ return byCounty[county].map(([name,url,action])=>{
+  if(name==='Spectrum'&&state==='SC'&&county==='Horry'&&cityKey==='myrtle beach')url=spectrumInternet('myrtle-beach-sc-i403')[1];
+  if(name==='Spectrum'&&state==='SC'&&county==='Marion'&&cityKey==='mullins')url=spectrumInternet('mullins-sc-i4066')[1];
+  return {name,service:'Serves parts of '+county+' County',links:[[url,action]]};
+ });
+}
+
 const ncGasGuide=['https://www.ncuc.gov/Industries/naturalgas/naturalgas.html','NC utility commission natural gas guidance'];
 const horryWaterLayer='https://www.horrycounty.org/gispublic/rest/services/PlanningAndZoning/PZ_Layers/MapServer/6/query';
 async function checkHorryWaterArea(m,stamp,fallback,city){
@@ -188,13 +220,13 @@ const dominionGas={name:'Dominion Energy South Carolina',service:'Natural gas',l
 const powerMap={SC:['https://scemd.maps.arcgis.com/apps/webappviewer/index.html?id=08acda04039741bda7303242ed212604','Open the official SC electric service-area map'],NC:['https://ncseamaps.maps.arcgis.com/apps/webappviewer/index.html?id=d142d97344df494aa20a519c74876e53','Open the NC electric territory reference map']};
 const wasteNames={Horry:'Horry County Solid Waste Authority',Brunswick:'Brunswick County Solid Waste & Recycling','New Hanover':'New Hanover County Recycling & Solid Waste',Columbus:'Columbus County Solid Waste',Bladen:'Bladen County Solid Waste',Robeson:'Robeson County Solid Waste'};
 function otherUtility(name,providers,guides,note=''){
- return '<article class="other-utility" data-utility-other'+(name==='Electricity'?' data-electricity':'')+'><h4>'+esc(name)+'</h4>'+(note?'<p>'+esc(note)+'</p>':'')+(name==='Electricity'?'<div class="electricity-match" aria-live="polite"></div>':'')+(providers.length?providerCards(providers):'')+(guides.length?'<div class="water-system-guidance"><strong>Official lookup and guidance</strong><div class="water-provider-links">'+guides.map(([url,label])=>external(url,label)).join('')+'</div></div>':'')+'</article>';
+ return '<article class="other-utility" data-utility-other'+(name==='Electricity'?' data-electricity':'')+'><h4>'+esc(name)+'</h4>'+(note?'<p>'+esc(note)+'</p>':'')+(name==='Electricity'?'<div class="electricity-match" aria-live="polite"></div>':'')+(providers.length?(name==='Internet'?'<p><strong>Local providers to check</strong> · Availability at this address is not confirmed.</p>':'')+providerCards(providers):'')+(guides.length?'<div class="water-system-guidance"><strong>Official lookup and guidance</strong><div class="water-provider-links">'+guides.map(([url,label])=>external(url,label)).join('')+'</div></div>':'')+'</article>';
 }
 function utilityStack(state,county,city,fallback,{includeServiceNotes=false}={}){
  const resources={
   'Electricity':[[],[powerMap[state],[statePower(state),state==='SC'?'SC Energy Office provider list':'NC electric utility guidance']]],
   'Gas':[state==='SC'?[dominionGas]:[],state==='SC'?[]:[ncGasGuide]],
-  'Internet':[[],broadbandLinks(state)],
+  'Internet':[internetProvidersNear(state,county,city),broadbandLinks(state)],
   'Trash and Recycling':[Object.hasOwn(wasteByCounty,county)?[{name:wasteNames[county],service:'Drop-off and recycling resource',phone:county==='Horry'?'843-347-1651':undefined,links:[[wasteByCounty[county][0],'Check local waste and recycling options']],note:'Confirm curbside pickup for the exact address.'}]:[],[...(!Object.hasOwn(wasteByCounty,county)?[[fallback,'Ask local government about waste collection']]:[]),recyclingGuide(state)]]
  };
  return '<div class="verification-grid">'+utilityTypes.map(([name,note])=>{
