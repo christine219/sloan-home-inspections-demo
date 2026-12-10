@@ -29,5 +29,6 @@ for(const name of (await readdir(root)).sort()){
 if(pages.length<22)throw Error('Missing public pages');
 await writeFile(new URL('robots.txt',out),'User-agent: *\nAllow: /\nSitemap: '+live+'/sitemap.xml\n');
 await writeFile(new URL('sitemap.xml',out),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
-await writeFile(new URL('_redirects',out),Object.entries(redirects).flatMap(([from,to])=>['','.html','/'].map(end=>from+end+' '+to+' 301')).join('\n')+'\n');
+await cp(new URL('_redirects',root),new URL('_redirects',out));
+await cp(new URL('llms.txt',root),new URL('llms.txt',out));
 console.log('Prepared '+pages.length+' public pages, sitemap, and redirects.');
